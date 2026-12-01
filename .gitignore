@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+/data/
+results/features/
+results/checkpoints/
+results/overnight_run.log
+*.npz

@@ -1,0 +1,47 @@
+# Project 2: Continual Learning & Representational Geometry (RTX 4070 Overnight Config)
+
+datasets:
+  - name: cifar10
+    n_classes: 10
+    n_tasks: 5              # 2 classes per task (plane/car -> bird/cat -> deer/dog -> frog/horse -> ship/truck)
+    buffer_size: 200        # 20 images per class at end (small episodic memory)
+    epochs_per_task: 25
+  - name: cifar100
+    n_classes: 100
+    n_tasks: 5              # 20 classes per task (richer representational geometry)
+    buffer_size: 1000       # 10 images per class at end
+    epochs_per_task: 30
+
+seeds: [42, 137, 2026]
+
+regimes:
+  - sgd                     # Unprotected sequential SGD (lower bound)
+  - ewc                     # Diagonal Fisher quadratic weight consolidation
+  - replay                  # Balanced episodic experience replay (CLS analogue)
+  - replay_distill          # Experience replay + hidden-feature/logit distillation (DER-style)
+  - joint                   # Joint offline upper bound (all tasks seen up to T_t)
+
+training:
+  batch_size: 128
+  lr: 0.05
+  momentum: 0.9
+  weight_decay: 0.0005
+  ewc_lambda: 400.0         # Standard strong diagonal-Fisher penalty on CIFAR ResNet-18
+  ewc_fisher_samples: 1024
+  distill_alpha: 0.5        # Feature/logit MSE anchor weight for replay_distill
+  num_workers: 0            # Zero Windows multiprocessing overhead / pickling bugs
+
+analysis:
+  layers: [layer2, layer3, layer4]
+  probe_max_iter: 300
+  probe_C: 1.0
+  subspace_k: 10
+  n_bootstraps: 1000
+
+paths:
+  data_dir: data
+  checkpoints_dir: results/checkpoints
+  features_dir: results/features
+  metrics_dir: results/metrics
+  figures_dir: results/figures
+  demo_data_dir: demo/data

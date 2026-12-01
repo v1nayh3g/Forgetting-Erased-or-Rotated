@@ -1,0 +1,12 @@
+{
+  "title": "When a Neural Network Forgets, Is the Memory Erased or Just Rotated?",
+  "upload_type": "software",
+  "description": "Continual-learning representational geometry study on Split CIFAR-10 and Split CIFAR-100 across SGD, EWC, Experience Replay, Replay + Feature Anchor, and Joint Offline training, tracking hidden surviving memory and the invariance hierarchy (Unbiased CKA, Orthogonal Procrustes, Soft Matching).",
+  "creators": [
+    {
+      "name": "Vinay (v1nayh3g)"
+    }
+  ],
+  "license": "MIT",
+  "keywords": ["NeuroAI", "continual learning", "representational drift", "CKA", "Orthogonal Procrustes", "Soft Matching"]
+}

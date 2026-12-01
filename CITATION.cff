@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+title: "When a Neural Network Forgets, Is the Memory Erased or Just Rotated?"
+message: "If you use this code, figures, or continual-learning geometry results, please cite it using these metadata."
+type: software
+version: "1.0.0"
+date-released: "2026-12-01"
+license: MIT
+authors:
+  - alias: v1nayh3g
+    given-names: Vinay
+repository-code: "https://github.com/v1nayh3g/Forgetting-Erased-or-Rotated"
+url: "https://v1nayh3g.github.io/Forgetting-Erased-or-Rotated/"
+keywords:
+  - neuroai
+  - continual-learning
+  - catastrophic-forgetting
+  - representational-drift
+  - cka
+  - procrustes
+  - soft-matching
