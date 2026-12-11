@@ -1,8 +1,8 @@
 # When a Neural Network Forgets, Is the Memory Erased or Just Rotated?
 
-**[Live 30-Second Interactive Demo (GitHub Pages)](https://v1nayh3g.github.io/Forgetting-Erased-or-Rotated/)** | **[HuggingFace Space](https://huggingface.co/spaces/v1nayh3g/forgetting-erased-or-rotated)** | **[Precomputed Dataset](https://huggingface.co/datasets/v1nayh3g/forgetting-erased-or-rotated-results)** | **[Full Write-Up](report/writeup.md)**
+[Live 30-Second Interactive Demo (GitHub Pages)](https://v1nayh3g.github.io/Forgetting-Erased-or-Rotated/) | [HuggingFace Space](https://huggingface.co/spaces/v1nayh3g/forgetting-erased-or-rotated) | [Precomputed Dataset](https://huggingface.co/datasets/v1nayh3g/forgetting-erased-or-rotated-results) | [Full Write-Up](report/writeup.md)
 
-When a vision network learns new object categories one task at a time, its accuracy on Task 1 collapses to **0%**. Probing frozen Layer 4 across 30 sequential `ResNet-18` runs (Split CIFAR-10 and Split CIFAR-100, 5 regimes, 3 seeds) shows that **most of Task 1's knowledge was never erased**: it stayed linearly separable (**86.7% to 92.0%** on CIFAR-10; **56.9% to 64.9%** on 20-class CIFAR-100) while rotating 54 to 73 degrees away from the frozen output head.
+When a vision network learns new object categories one task at a time, its accuracy on Task 1 collapses to 0%. Probing frozen Layer 4 across 30 sequential `ResNet-18` runs (Split CIFAR-10 and Split CIFAR-100, 5 regimes, 3 seeds) shows that most of Task 1's knowledge was never erased: it stayed linearly separable (86.7% to 92.0% on CIFAR-10; 56.9% to 64.9% on 20-class CIFAR-100) while rotating 54 to 73 degrees away from the frozen output head.
 
 ![Behavioral forgetting vs hidden surviving memory across Split CIFAR-10 and CIFAR-100](results/figures/fig1_erased_vs_rotated.png)
 
@@ -21,9 +21,9 @@ When a vision network learns new object categories one task at a time, its accur
 | **CIFAR-100** Replay + Anchor | **18.8%** | **71.4%** | +52.6 pts | **0.687** | **0.710** | **0.603** | **40.9 deg** |
 | **CIFAR-100** Joint Offline | 72.3% | 86.5% | +14.3 pts | 0.653 | 0.679 | 0.412 | 39.1 deg |
 
-1. **Forgetting is mostly readout misalignment:** EWC preserves early Layer 2 units better than every other method (`0.728` Soft Matching on CIFAR-100) and keeps Layer 4 strongly separable (`64.9%` probe), yet still collapses to `0.0%` Class-IL because its Layer 4 subspace rotates `54.4 deg` past the frozen head.
-2. **Population geometry stays stable while single neurons drift:** On Split CIFAR-100, **Joint Offline** keeps high rotation-invariant similarity (`CKA 0.653`, `Procrustes 0.679`) while rotation-sensitive **Soft Matching** plunges to `0.412` (near Plain SGD's `0.383`). Only an explicit feature anchor locks single units (`0.603`).
-3. **Stability-plasticity trade-off:** Locking single units helped richer 20-class CIFAR-100 (`18.8%` vs `16.9%` Class-IL) but reduced Class-IL accuracy on binary-start CIFAR-10 (`33.9%` vs `43.6%`).
+1. Forgetting is mostly readout misalignment: EWC preserves early Layer 2 units better than every other method (`0.728` Soft Matching on CIFAR-100) and keeps Layer 4 strongly separable (`64.9%` probe), yet still collapses to `0.0%` Class-IL because its Layer 4 subspace rotates `54.4 deg` past the frozen head.
+2. Population geometry stays stable while single neurons drift: On Split CIFAR-100, Joint Offline keeps high rotation-invariant similarity (`CKA 0.653`, `Procrustes 0.679`) while rotation-sensitive Soft Matching plunges to `0.412` (near Plain SGD's `0.383`). Only an explicit feature anchor locks single units (`0.603`).
+3. Stability-plasticity trade-off: Locking single units helped richer 20-class CIFAR-100 (`18.8%` vs `16.9%` Class-IL) but reduced Class-IL accuracy on binary-start CIFAR-10 (`33.9%` vs `43.6%`).
 
 ![Metric invariance hierarchy across CKA, Orthogonal Procrustes, and Soft Matching](results/figures/fig2_invariance_hierarchy.png)
 
